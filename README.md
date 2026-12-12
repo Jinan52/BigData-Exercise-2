@@ -45,3 +45,37 @@ It represents the map outputs merged by reducers during the shuffle phase.
 In the first run: 5 map tasks × 1 reducer = 5 merged map outputs.
 
 In the second run: 5 map tasks × 6 reducers = 30 merged map outputs.
+---
+
+## Exercise 3 – Top 3 Most Frequent Words
+
+**Q1. Is your change in the mapper or in the reducer?**
+
+The change was made in the **Reducer**.
+
+The Reducer calculates the total count for each word, sorts the results by frequency in descending order, and outputs only the three most frequent words.
+
+The Hadoop job was executed with **one reducer** (`-numReduceTasks 1`) to obtain the global top three words.
+
+**Q2. Please provide your code on GitHub.**
+
+The code is available in this repository:
+
+- `mapper_ex2.py`
+- `reducer_ex3.py`
+
+**Q3. Print the MapReduce output and upload a screenshot.**
+
+The Hadoop MapReduce job completed successfully.
+
+Results:
+
+| Word | Count |
+|---|---:|
+| the | 74279 |
+| and | 42724 |
+| of | 34526 |
+
+The screenshot `exercise3_hadoop_output.png` includes the HDFS output directory listing (`hadoop fs -ls`) and the actual MapReduce results (`hadoop fs -cat`).
+
+The sorting and selection of the top three words were implemented inside the Python Reducer, without using external sorting or filtering commands.
